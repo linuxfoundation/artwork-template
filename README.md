@@ -8,6 +8,16 @@ This template repo is designed for a project to showcase logos easily in multipl
 
 After creating a new repository based on this template, there are generally three things you will need to do.
 
+## Add the theme Gem
+
+Add the following line to your `Gemfile`
+
+```
+gem "artwork-template", github: "linuxfoundation/artwork-template", branch: "main"
+```
+
+Then run `bundle lock` to record in it in your `Gemfile.lock`
+
 ## Setup the \_config.yml file
 
 The [\_config.yml](\_config.yml) file contains the base settings for the artwork repo, including naming, color schemes, default logos, and more. The file is well commented with the different options available.
