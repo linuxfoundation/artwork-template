@@ -10,6 +10,7 @@ permalink: /
 
 {% for category in site.logo_categories %}
 {% assign logo_groups = site.pages | where: "level", category | sort_natural: "project" %}
+{% if site.show_archived == false and category == 'Archived' %}{% continue %}{% endif %}
 {% for logo_group in logo_groups %}
 {% if forloop.first %}
 <h2>{{ category }}</h2>
