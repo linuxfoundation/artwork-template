@@ -19,7 +19,7 @@ permalink: /
 <a href="{{ logo_group.dir | remove_first: "/" }}">
 <div class="outer-wrapper">
 <div class="imagesquare">
-	<div class="imagecontainer"><img src="{{ logo_group.dir | remove_first: "/" }}{{ logo_group.featured_image }}" alt="{%- if logo_group.project -%}{{ logo_group.project }}{%- elsif logo_group.title -%}{{ logo_group.title }}{%- else -%}Project Logo{%- endif -%}" onerror="this.parentElement.parentElement.parentElement.parentElement.style.display='none'"></div><div class="imagesquarecta">View Logos »</div></div>
+	<div class="imagecontainer"><img src="{{ logo_group.dir | remove_first: "/" }}{{ logo_group.featured_image }}" alt="{%- if logo_group.project -%}{{ logo_group.project | escape }}{%- elsif logo_group.title -%}{{ logo_group.title | escape }}{%- else -%}Project Logo{%- endif -%}" onerror="this.parentElement.parentElement.parentElement.parentElement.style.display='none'"></div><div class="imagesquarecta">View Logos »</div></div>
 </div>
 </a>
 {% endfor %}
