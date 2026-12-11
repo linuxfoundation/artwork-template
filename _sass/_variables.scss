@@ -1,0 +1,19 @@
+$default-font-stack: Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "Oxygen", "Ubuntu", "Cantarell", "Open Sans", sans-serif !default;
+
+$font-body: var(--font-body, #{$default-font-stack}) !default;
+$font-heading: var(--font-heading, #{$default-font-stack}) !default;
+
+$primary-color: var(--primary-brand-color, #cccccc) !default;
+$secondary-color: var(--secondary-brand-color, #aaaaaa) !default;
+
+$color-white: #ffffff !default;
+$color-text-dark: #101010 !default;
+$color-text-muted: #909090 !default;
+$color-surface-subtle: #f6f6f7 !default;
+$color-row-odd: #f2f2f2 !default;
+$color-row-even: #c2c2c2 !default;
+$color-link: blue !default;
+
+$card-radius: 12px !default;
+$card-shadow: 0 2px 8px #0000000d !default;
+$breakpoint-mobile: 700px !default;

@@ -1,0 +1,26 @@
+
+.container {
+  width: 100% !important;
+}
+
+section {
+  background-image: var(--section-bg-image, none);
+  background-size: cover;
+
+  a {
+    color: $color-link;
+  }
+}
+
+.page-header {
+  color: $color-white;
+  text-align: center;
+  background-color: $primary-color;
+  background-image: var(--header-bg-image, none);
+  background-size: cover;
+  padding: 1rem;
+
+  &.has-header-image {
+    padding: 3rem;
+  }
+}

@@ -1,0 +1,30 @@
+{%- assign raw_color = include.color | strip -%}
+{%- assign normalized_color = raw_color -%}
+
+{%- if raw_color != blank -%}
+  {%- unless raw_color contains '#' or raw_color contains '(' -%}
+    {%- if raw_color contains ',' -%}
+      {%- assign parts = raw_color | split: ',' -%}
+      {%- if parts.size == 4 -%}
+        {%- assign normalized_color = 'rgba(' | append: raw_color | append: ')' -%}
+      {%- else -%}
+        {%- assign normalized_color = 'rgb(' | append: raw_color | append: ')' -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign len = raw_color | size -%}
+      {%- if len == 3 or len == 4 or len == 6 or len == 8 -%}
+        {%- assign cleaned = raw_color
+          | downcase
+          | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4'
+          | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
+          | remove: 'a' | remove: 'b' | remove: 'c' | remove: 'd' | remove: 'e' | remove: 'f'
+        -%}
+        {%- if cleaned == '' -%}
+          {%- assign normalized_color = '#' | append: raw_color -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
+
+{{- normalized_color -}}

@@ -8,25 +8,26 @@
   <meta name="description" content="{{ page.description }}">
   {%- elsif page.project -%}
   <meta name="description" content="{{ page.project }} Artwork">
-  {%- else -%}
+  {%- elsif site.description != site.github.project_tagline -%}
   <meta name="description" content="{{ site.description }}">
+  {%- else -%}
+  <meta name="description" content="{{ site.project }} Artwork">
   {%- endif -%}
   <link rel="image_src" href="{% if page.featured_image %}{{ page.featured_image | relative_url }}{% else %}{{ site.primary_logo | relative_url }}{% endif %}">
   <link rel="icon" href="{{ "/assets/img/favicon.svg" | relative_url }}" type="image/svg+xml">
-  <link rel="stylesheet" href="https://necolas.github.io/normalize.css/4.1.1/normalize.css" integrity="sha384-fVquC3DHMyHQJ7MasHkVMX2RLx5O6r2+Eh/NB9eZUSRGntVASwPIr1DFKzSpwTxD" crossorigin="anonymous">
-  <link rel="stylesheet" type="text/css" href="{{ "/assets/css/style.css" | relative_url }}">
-  <link rel="stylesheet" type="text/css" href="{{ "/assets/css/style2.css" | relative_url }}">
-  <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i" rel="stylesheet">
+  <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
+  {% include fonts.html %}
+  {%- capture site-title -%}{%- if site.title != site.github.repository_name -%}{{ site.title }}{%- else -%}{{ site.project_name }} Artwork{%- endif -%}{%- endcapture -%}
   {%- if page.project -%}
-  <title>{{ page.project }} - {{ site.title }}</title>
+  <title>{{ page.project }} - {{ site-title }}</title>
   {%- elsif page.title -%}
-  <title>{{ page.title }} - {{ site.title }}</title>
+  <title>{{ page.title }} - {{ site-title }}</title>
   {%- else -%}
-  <title>{{ site.title }}</title>
+  <title>{{ site-title }}</title>
   {%- endif -%}
   {% if site.gtm_container_id %}
   <!-- Google Tag Manager -->
-  <script type="text/javascript" nonce="dcfe81b933">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ site.gtm_container_id }}');</script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ site.gtm_container_id }}');</script>
   <!-- End Google Tag Manager -->
   {% endif %}
 </head>
@@ -38,16 +39,18 @@
 <!-- End Google Tag Manager (noscript) -->
 {% endif %}
 
-<div class="page-header">
+<div class="page-header{% if site.header_image %} has-header-image{% endif %}">
   <div class="container">
     <div class="text-center">
-      <a href="{{ "/" | relative_url}}"><img class="logo" src="{{ site.header_logo | relative_url }}" alt="Project Logo"></a>
+      <a href="{{ "/" | relative_url }}"><img class="logo" src="{{ site.header_logo | relative_url }}" alt="{{ site.project }} Logo"></a>
     </div>
   </div>
 
+  {% if site.github_repo %}
   <div>
-    <button><a href="{{site.github_repo}}">View on Github</a></button>
+    <a class="btn-header" href="{{ site.github_repo }}" rel="noopener noreferrer">View on GitHub</a>
   </div>
+  {% endif %}
 </div>
 
 {{ content }}
