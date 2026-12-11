@@ -1,5 +1,5 @@
 # Settings
-project: # project name; for an umbrella or foundation hosting all the logos, use that name instead
+project_name: # project name; for an umbrella or foundation hosting all the logos, use that name instead
 primary_logo: # primary project logo - used as the logo that will show up in search results
 header_logo: # header for the logo - usually this will be the primary logo in a white out version
 github_repo: # GH repo this is at
