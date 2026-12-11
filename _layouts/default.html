@@ -11,7 +11,7 @@
   {%- elsif site.description and site.description != '' and site.description != site.github.project_tagline -%}
   <meta name="description" content="{{ site.description }}">
   {%- else -%}
-  <meta name="description" content="{{ site.project }} Artwork">
+  <meta name="description" content="{{ site.project_name }} Artwork">
   {%- endif -%}
   <link rel="image_src" href="{% if page.featured_image %}{{ page.featured_image | relative_url }}{% else %}{{ site.primary_logo | relative_url }}{% endif %}">
   <link rel="icon" href="{{ "/assets/img/favicon.svg" | relative_url }}" type="image/svg+xml">
@@ -42,7 +42,7 @@
 <div class="page-header{% if site.header_image %} has-header-image{% endif %}">
   <div class="container">
     <div class="text-center">
-      <a href="{{ "/" | relative_url }}"><img class="logo" src="{{ site.header_logo | relative_url }}" alt="{{ site.project }} Logo"></a>
+      <a href="{{ "/" | relative_url }}"><img class="logo" src="{{ site.header_logo | relative_url }}" alt="{{ site.project_name }} Logo"></a>
     </div>
   </div>
 
