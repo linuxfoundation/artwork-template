@@ -1,7 +1,7 @@
 {%- if site.font_stylesheet -%}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="{{ site.font_stylesheet }}" rel="stylesheet">
+  <link href="{{ site.font_stylesheet | relative_url }}" rel="stylesheet">
 {%- elsif site.font_body == nil -%}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
