@@ -13,7 +13,6 @@ header_image: # optional, specify a header background image
 section_image: # optional, specify a background image for the main section
 clotributor_category_default: # optional, default category for CLOtributor
 brand_book_url: # optional, link to the brand book
-trademark_policy_url: # optional, defaults to https://www.linuxfoundation.org/trademark-usage
 gtm_container_id: # optional, Google Tag Manager container ID (GTM-XXXXXXX)
 entity: # optional, legal entity name used in the footer text (defaults to Linux Foundation)
 title: # optional, override the site title
