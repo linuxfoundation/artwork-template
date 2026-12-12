@@ -1,0 +1,35 @@
+---
+---
+{%- assign raw_color_1 = site.theme_color_1 | default: "#4a5568" -%}
+{%- assign raw_color_2 = site.theme_color_2 | default: raw_color_1 -%}
+{%- capture primary_brand_color -%}{% include normalize_color.html color=raw_color_1 %}{%- endcapture -%}
+{%- capture secondary_brand_color -%}{% include normalize_color.html color=raw_color_2 %}{%- endcapture -%}
+{%- assign font_body = site.font_body -%}
+{%- assign font_heading = site.font_heading | default: font_body -%}
+
+:root {
+  --primary-brand-color: {{ primary_brand_color }};
+  --secondary-brand-color: {{ secondary_brand_color }};
+  {%- if font_body %}
+  --font-body: {{ font_body }};
+  {%- endif %}
+  {%- if font_heading %}
+  --font-heading: {{ font_heading }};
+  {%- endif %}
+  {%- if site.section_image %}
+  {%- assign safe_section_url = site.section_image | relative_url | replace: "'", "%27" -%}
+  --section-bg-image: #{unquote("url('{{ safe_section_url }}')")};
+  {%- endif %}
+  {%- if site.header_image %}
+  {%- assign safe_header_url = site.header_image | relative_url | replace: "'", "%27" -%}
+  --header-bg-image: #{unquote("url('{{ safe_header_url }}')")};
+  {%- endif %}
+}
+
+@import "primer";
+@import "variables";
+@import "base";
+@import "layout";
+@import "tables";
+@import "components";
+@import "custom";

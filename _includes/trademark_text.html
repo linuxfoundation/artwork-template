@@ -1,1 +1,22 @@
-Use of any trademark or logo is subject to the trademark policy available at <a href="https://www.linuxfoundation.org/trademark-usage">https://www.linuxfoundation.org/trademark-usage</a> with the key excepts available at <a href="LICENSE.md">LICENSE.md</a>.{% if site.contact_email %} Questions? Please email <a href="{{ site.contact_email }}">{{ site.contact_email }}</a>.{% endif %}
+{% assign entity = site.entity | strip | default: "Linux Foundation" %}
+{% assign trademark_policy_url = "https://www.linuxfoundation.org/trademark-usage" %}
+{% case entity %}
+{% when "Linux Foundation" %}
+{% assign trademark_policy_url = "https://www.linuxfoundation.org/trademark-usage" %}
+{% when "Linux Foundation Europe" %}
+{% assign trademark_policy_url = "https://linuxfoundation.eu/policies/trademark-policy" %}
+{% when "LF Projects" %}
+{% assign trademark_policy_url = "https://lfprojects.org/policies/trademark-policy/" %}
+{% when "LF Charities" %}
+{% assign trademark_policy_url = "https://lf-charities.org/trademark-policy/" %}
+{% when "JDF" %}
+{% assign trademark_policy_url = "https://jointdevelopment.org/policies/trademark-policy/" %}
+{% when "RISC-V" %}
+{% assign trademark_policy_url = "https://riscv.org/about/brand-guidelines/" %}
+{% when "OpenJS" %}
+{% assign trademark_policy_url = "https://trademark-policy.openjsf.org/" %}
+{% endcase %}
+
+{% assign contact_email = site.contact_email | default: "support@linuxfoundation.org" %}
+
+Use of any trademark or logo is subject to the trademark policy available at <a href="{{ trademark_policy_url }}">{{ trademark_policy_url }}</a> with the key excepts available at <a href="LICENSE.md">LICENSE.md</a>. {% if site.brand_book_url %}Refer to the <a href="{{ site.brand_book_url }}">{{ site.project_name }} Brand Book</a> for guidelines on how to use the artwork.{% endif %} Questions? Please email <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.

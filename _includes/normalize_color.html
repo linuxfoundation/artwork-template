@@ -1,0 +1,52 @@
+{%- assign raw_color = include.color | strip -%}
+{%- assign fallback_color = include.fallback | default: "#4a5568" -%}
+{%- assign normalized_color = "" -%}
+
+{%- if raw_color != blank -%}
+  {%- assign lower_color = raw_color | downcase -%}
+  {%- if lower_color contains '(' and lower_color contains ')' -%}
+    {%- assign func_prefix = lower_color | split: '(' | first | strip -%}
+    {%- if func_prefix == 'rgb' or func_prefix == 'rgba' or func_prefix == 'hsl' or func_prefix == 'hsla' or func_prefix == 'oklch' or func_prefix == 'oklab' or func_prefix == 'color' -%}
+      {%- assign normalized_color = raw_color -%}
+    {%- endif -%}
+  {%- elsif raw_color contains '#' -%}
+    {%- assign hex_body = raw_color | remove_first: '#' -%}
+    {%- assign len = hex_body | size -%}
+    {%- if len == 3 or len == 4 or len == 6 or len == 8 -%}
+      {%- assign cleaned = hex_body
+        | downcase
+        | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4'
+        | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
+        | remove: 'a' | remove: 'b' | remove: 'c' | remove: 'd' | remove: 'e' | remove: 'f'
+      -%}
+      {%- if cleaned == '' -%}
+        {%- assign normalized_color = raw_color -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- elsif raw_color contains ',' -%}
+    {%- assign parts = raw_color | split: ',' -%}
+    {%- if parts.size == 4 -%}
+      {%- assign normalized_color = 'rgba(' | append: raw_color | append: ')' -%}
+    {%- elsif parts.size == 3 -%}
+      {%- assign normalized_color = 'rgb(' | append: raw_color | append: ')' -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- assign len = raw_color | size -%}
+    {%- if len == 3 or len == 4 or len == 6 or len == 8 -%}
+      {%- assign cleaned = raw_color
+        | downcase
+        | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4'
+        | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
+        | remove: 'a' | remove: 'b' | remove: 'c' | remove: 'd' | remove: 'e' | remove: 'f'
+      -%}
+      {%- if cleaned == '' -%}
+        {%- assign normalized_color = '#' | append: raw_color -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if normalized_color == '' -%}
+      {%- assign normalized_color = raw_color -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{{- normalized_color | default: fallback_color -}}

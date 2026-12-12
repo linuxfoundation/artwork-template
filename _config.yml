@@ -1,46 +1,29 @@
-title: PROJECTNAME Logos
-description: >-
-  Logos and artwork for PROJECTLOGO and it's hosted projects
+# Settings
+project_name: # project name; for an umbrella or foundation hosting all the logos, use that name instead
+primary_logo: # primary project logo, used as the logo shown in search results
+header_logo: # header logo, usually a whiteout version of the primary logo
+github_repo: # GitHub repository URL for this site
+theme_color_1: '#4a5568' # primary color for the site (used for the header background)
+theme_color_2: '#2d3748' # secondary color for the site (used for table headers and logo card footers)
+contact_email: # optional, defaults to support@linuxfoundation.org
+font_stylesheet: # optional, link to font stylesheet (see _includes/fonts.html for how it is used)
+font_heading: # optional, font family for heading tags
+font_body: # optional, font family for body text
+header_image: # optional, specify a header background image
+section_image: # optional, specify a background image for the main section
+clotributor_category_default: # optional, default category for CLOtributor
+brand_book_url: # optional, link to the brand book
+gtm_container_id: # optional, Google Tag Manager container ID (GTM-XXXXXXX)
+entity: # optional, legal entity name used in the footer text (defaults to Linux Foundation)
+title: # optional, override the site title
+description: # optional, override the site description
 
-# favicon for the site
-favicon: assets/img/favicon.png
-# primary project logo - used as the logo that will show up in search results
-primary_logo:
-# header for the logo - usually this will be the primary logo in a white out version
-header_logo:
-# GH repo this is at
-github_repo: https://github.com/jmertic/artwork-template
-# gradiant colors for the headers: theme_color_1 -> theme_color_2
-theme_color_1: 36b0c9
-theme_color_2: 159957
-# optionally, specify a header background image
-header_image:
-# optionally, specify an image for the background of the main section
-section_image:
-# categories for projects, used in the front matter for each project page
+# Categories of logos for grouping on the main logo page. Must match `level:` in the front matter of each logoset README.md file.
 logo_categories:
   - CATEGORY_1_NAME
   - CATEGORY_2_NAME
-# default category for CLOtributor
-clotributor_category_default:
-# contact/support email
-support_email:
-# GA4 tag
-gtm_container_id:
 
-# don't touch ;-)
-baseurl: "/"
-readme_index:
-  with_frontmatter: true
-
-# Add any other files/directories that should be omitted.
-exclude:
-  - vendor
-  - node_modules
-  - Gemfile
-  - Gemfile.lock
-
-# modify to have each category be a seperate directory in the repo; this avoids having to add additional frontmatter on each one
+# Maps each directory to a category and level by default so you don't need to specify this in each one; can be overridden in each directory's README.md front matter.
 defaults:
   - scope:
       path: "CATEGORY_1_DIRECTORY"    # category directory
@@ -54,3 +37,18 @@ defaults:
     values:
       layout: "logos"
       level: "CATEGORY_2_NAME" # category name
+
+# Don't touch ;-)
+readme_index:
+  with_frontmatter: true
+theme: artwork-template
+sass:
+  style: compressed
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - .githooks/
+  - .pre-commit-config.yaml
+  - .rubocop.yml
+  - vendor/
