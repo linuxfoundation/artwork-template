@@ -1,18 +1,20 @@
-{% assign entity = site.entity | default: "Linux Foundation" %}
-{% case entity %}
-{% when "Linux Foundation" %}
-Copyright &copy; The Linux Foundation&reg;. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For more information, including terms of use, privacy policy, and trademark usage, please see our <a href="https://www.linuxfoundation.org/legal/policies">Policies</a> page | <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage</a> | <a href="http://www.linuxfoundation.org/privacy">Privacy Policy</a>.
-{% when "Linux Foundation Europe" %}
+{%- assign entity = site.entity | strip | default: "Linux Foundation" -%}
+{%- case entity -%}
+{%- when "Linux Foundation" -%}
+Copyright &copy; The Linux Foundation&reg;. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For more information, including terms of use, privacy policy, and trademark usage, please see our <a href="https://www.linuxfoundation.org/legal/policies">Policies</a> page | <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage</a> | <a href="https://www.linuxfoundation.org/privacy">Privacy Policy</a>.
+{%- when "Linux Foundation Europe" -%}
 Copyright &copy; The Linux Foundation Europe. All rights reserved. <a href="https://linuxfoundation.eu/en/policies">View Policies</a>
-{% when "LF Projects" %}
-Copyright &copy; {{ site.project_name }} a Series of LF Projects, LLC For web site terms of use, trademark policy and general project policies please see <a href="https://lfprojects.org">https://lfprojects.org</a>.
-{% when "LF Charities" %}
-Copyright LF Charities. All rights reserved. <a href="https://lf-charities.org/policies/">LF Charities Terms & Policies</a>. LF Charities registers and uses trademarks. Please see our <a href="https://lf-charities.org/trademark-policy/">Trademark Usage</a> page. All other policies are available at <a href="https://lf-charities.org/policies">https://lf-charities.org/policies</a>.
-{% when "JDF" %}
-Copyright &copy; {{ site.project_name }}, established as a <a href="https://jointdevelopment.org/">Joint Development Foundation </a> Projects, LLC, {{ site.project_name }} Series. <a href="https://jointdevelopment.org/terms">Privacy Policy and Terms of Use</a>. <a href="https://jointdevelopment.org/policies/trademark-policy/">Trademark Guidelines</a>.
-{% when "RISC-V" %}
+{%- when "LF Projects" -%}
+Copyright &copy; {{ site.project_name }} a Series of LF Projects, LLC. For web site terms of use, trademark policy and general project policies please see <a href="https://lfprojects.org">https://lfprojects.org</a>.
+{%- when "LF Charities" -%}
+Copyright LF Charities. All rights reserved. <a href="https://lf-charities.org/policies/">LF Charities Terms &amp; Policies</a>. LF Charities registers and uses trademarks. Please see our <a href="https://lf-charities.org/trademark-policy/">Trademark Usage</a> page. All other policies are available at <a href="https://lf-charities.org/policies">https://lf-charities.org/policies</a>.
+{%- when "JDF" -%}
+Copyright &copy; {{ site.project_name }}, established as a <a href="https://jointdevelopment.org/">Joint Development Foundation</a> Projects, LLC, {{ site.project_name }} Series. <a href="https://jointdevelopment.org/terms">Privacy Policy and Terms of Use</a>. <a href="https://jointdevelopment.org/policies/trademark-policy/">Trademark Guidelines</a>.
+{%- when "RISC-V" -%}
 Copyright &copy; RISC-V International&reg;. All rights reserved. RISC-V, RISC-V International, and the RISC-V logos are trademarks of RISC-V International.
 For trademark usage guidelines, please see our <a href="https://riscv.org/about/brand-guidelines/">Brand Guidelines</a> and <a href="https://riscv.org/privacy-policy/">Privacy Policy</a>. <a href="https://riscv.org/code-of-conduct">Code of Conduct Policy</a>. <a href="https://riscv.org/antitrust-policy">Antitrust Policy</a>.
-{% when "OpenJS" %}
-Copyright &copy; OpenJS Foundation. All rights reserved. The OpenJS Foundation has registered trademarks and uses trademarks. For a list of trademarks of the OpenJS Foundation, please see our <a href="https://trademark-policy.openjsf.org/">Trademark Policy</a> and <a href="https://trademark-list.openjsf.org/">Trademark List</a>. Trademarks and logos not indicated on the <a href="https://trademark-list.openjsf.org/">list of OpenJS Foundation trademarks</a> are trademarks™ or registered&reg; trademarks of their respective holders. Use of them does not imply any affiliation with or endorsement by them.
-{% endcase %}
+{%- when "OpenJS" -%}
+Copyright &copy; OpenJS Foundation. All rights reserved. The OpenJS Foundation has registered trademarks and uses trademarks. For a list of trademarks of the OpenJS Foundation, please see our <a href="https://trademark-policy.openjsf.org/">Trademark Policy</a> and <a href="https://trademark-list.openjsf.org/">Trademark List</a>. Trademarks and logos not indicated on the <a href="https://trademark-list.openjsf.org/">list of OpenJS Foundation trademarks</a> are trademarks&trade; or registered&reg; trademarks of their respective holders. Use of them does not imply any affiliation with or endorsement by them.
+{%- else -%}
+Copyright &copy; {{ entity }}. All rights reserved. {{ entity }} has registered trademarks and uses trademarks. For more information on trademark usage, please see our <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage</a> page.
+{%- endcase -%}
