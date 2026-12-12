@@ -1,30 +1,30 @@
 # Settings
 project_name: # project name; for an umbrella or foundation hosting all the logos, use that name instead
-primary_logo: # primary project logo - used as the logo that will show up in search results
-header_logo: # header for the logo - usually this will be the primary logo in a white out version
-github_repo: # GH repo this is at
-theme_color_1: '#cccccc' # primary color for the site ( used for background of header )
-theme_color_2: '#aaaaaa' # secondary color for the site ( used for background of table headers and logo card footers )
+primary_logo: # primary project logo, used as the logo shown in search results
+header_logo: # header logo, usually a whiteout version of the primary logo
+github_repo: # GitHub repository URL for this site
+theme_color_1: '#cccccc' # primary color for the site (used for the header background)
+theme_color_2: '#aaaaaa' # secondary color for the site (used for table headers and logo card footers)
 contact_email: # optional, defaults to support@linuxfoundation.org
-font_stylesheet: # optional, link to font stylesheet ( see _includes/fonts.html on how it is used )
-font_heading: # optional, font for header tags
-font_body: # optional, font for body text
+font_stylesheet: # optional, link to font stylesheet (see _includes/fonts.html for how it is used)
+font_heading: # optional, font family for heading tags
+font_body: # optional, font family for body text
 header_image: # optional, specify a header background image
-section_image: # optional, specify an image for the background of the main section
+section_image: # optional, specify a background image for the main section
 clotributor_category_default: # optional, default category for CLOtributor
 brand_book_url: # optional, link to the brand book
-trademark_policy_url: # optional, defaults https://www.linuxfoundation.org/trademark-usage
-gtm_container_id: # optional, GA4 tag
-entity: # optional, who the legal entity is ( used for the footer text ), defaults to Linux Foundation
+trademark_policy_url: # optional, defaults to https://www.linuxfoundation.org/trademark-usage
+gtm_container_id: # optional, Google Tag Manager container ID (GTM-XXXXXXX)
+entity: # optional, legal entity name used in the footer text (defaults to Linux Foundation)
 title: # optional, override the site title
 description: # optional, override the site description
 
-# categories of logos, for grouping on main logo page. Must match level: in front matter of each logoset README.md file
+# Categories of logos for grouping on the main logo page. Must match `level:` in the front matter of each logoset README.md file.
 logo_categories:
   - CATEGORY_1_NAME
   - CATEGORY_2_NAME
 
-# maps each directory to a category and level by default so you don't need to specific this in each one; can be overriden however in each directory's README.md file frontmatter
+# Maps each directory to a category and level by default so you don't need to specify this in each one; can be overridden in each directory's README.md front matter.
 defaults:
   - scope:
       path: "CATEGORY_1_DIRECTORY"    # category directory
@@ -39,7 +39,7 @@ defaults:
       layout: "logos"
       level: "CATEGORY_2_NAME" # category name
 
-# don't touch ;-)
+# Don't touch ;-)
 readme_index:
   with_frontmatter: true
 theme: artwork-template
