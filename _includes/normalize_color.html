@@ -3,7 +3,13 @@
 {%- assign normalized_color = "" -%}
 
 {%- if raw_color != blank -%}
-  {%- if raw_color contains '#' -%}
+  {%- assign lower_color = raw_color | downcase -%}
+  {%- if lower_color contains '(' and lower_color contains ')' -%}
+    {%- assign func_prefix = lower_color | split: '(' | first | strip -%}
+    {%- if func_prefix == 'rgb' or func_prefix == 'rgba' or func_prefix == 'hsl' or func_prefix == 'hsla' or func_prefix == 'oklch' or func_prefix == 'oklab' or func_prefix == 'color' -%}
+      {%- assign normalized_color = raw_color -%}
+    {%- endif -%}
+  {%- elsif raw_color contains '#' -%}
     {%- assign hex_body = raw_color | remove_first: '#' -%}
     {%- assign len = hex_body | size -%}
     {%- if len == 3 or len == 4 or len == 6 or len == 8 -%}
@@ -17,8 +23,6 @@
         {%- assign normalized_color = raw_color -%}
       {%- endif -%}
     {%- endif -%}
-  {%- elsif raw_color contains '(' -%}
-    {%- assign normalized_color = raw_color -%}
   {%- elsif raw_color contains ',' -%}
     {%- assign parts = raw_color | split: ',' -%}
     {%- if parts.size == 4 -%}

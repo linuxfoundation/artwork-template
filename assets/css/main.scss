@@ -17,10 +17,12 @@
   --font-heading: {{ font_heading }};
   {%- endif %}
   {%- if site.section_image %}
-  --section-bg-image: #{unquote('url("{{ site.section_image | relative_url }}")')};
+  {%- assign safe_section_url = site.section_image | relative_url | replace: "'", "%27" -%}
+  --section-bg-image: #{unquote("url('{{ safe_section_url }}')")};
   {%- endif %}
   {%- if site.header_image %}
-  --header-bg-image: #{unquote('url("{{ site.header_image | relative_url }}")')};
+  {%- assign safe_header_url = site.header_image | relative_url | replace: "'", "%27" -%}
+  --header-bg-image: #{unquote("url('{{ safe_header_url }}')")};
   {%- endif %}
 }
 
