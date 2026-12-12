@@ -40,6 +40,13 @@ class BuildTest < Minitest::Test
     end
   end
 
+  def test_custom_styles_can_use_theme_variables
+    build_site({}, '@use "variables" as *; .custom { color: $primary-color; }') do |dest|
+      css = File.read(File.join(dest, 'assets', 'css', 'main.css'))
+      assert_match(/\.custom\s*\{\s*color:\s*var\(--primary-brand-color,\s*#4a5568\);/, css)
+    end
+  end
+
   def test_image_urls_with_apostrophes_escape_cleanly
     build_site(
       'header_image' => "/assets/img/project's-header.png",
