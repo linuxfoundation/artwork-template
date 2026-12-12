@@ -2,16 +2,18 @@
 
 Gem::Specification.new do |spec|
   spec.name                  = 'artwork-template'
-  spec.version               = "20261210"
+  spec.version               = '20261210'
   spec.authors               = ['John Mertic', 'Linux Foundation']
   spec.summary               = 'Jekyll theme for artwork'
   spec.homepage              = 'https://github.com/linuxfoundation/artwork-template'
   spec.license               = 'Apache-2.0'
   spec.required_ruby_version = '>= 3.1'
 
-  spec.files                 = `git ls-files -z`.split("\x0").select do |f|
-    f.match(/^(assets|_layouts|_includes|_sass|LICENSE|README)/i)
+  spec.files                 = `git ls-files -z`.split("\x0").reject do |f|
+    f.match(%r{^(test|spec|features|\.github)/|^(\..+|Rakefile|Gemfile(\.lock)?|index\.md)$})
   end
 
-  spec.add_runtime_dependency 'jekyll', '>= 3.9', '< 5.0'
+  spec.add_development_dependency 'minitest', '~> 5.27'
+  spec.add_development_dependency 'rake', '~> 13.2'
+  spec.add_runtime_dependency 'jekyll', '>= 4.4', '< 5.0'
 end
