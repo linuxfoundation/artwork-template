@@ -47,7 +47,7 @@ class IncludesTest < Minitest::Test
       'site' => { 'entity' => 'LF Projects', 'project_name' => 'TestProj' }
     )
     assert_includes html, 'Copyright &copy; TestProj a Series of LF Projects, LLC.'
-    assert_includes html, 'https://lfprojects.org/policies/'
+    assert_includes html, 'https://lfprojects.org'
   end
 
   def test_copyright_footer_renders_lf_charities
@@ -55,7 +55,8 @@ class IncludesTest < Minitest::Test
       'copyright_footer.html',
       'site' => { 'entity' => 'LF Charities', 'project_name' => 'CharityProj' }
     )
-    assert_includes html, 'Copyright &copy; CharityProj a Series of LF Charities, Inc.'
+    assert_includes html, 'Copyright LF Charities. All rights reserved.'
+    assert_includes html, 'https://lf-charities.org/policies/'
   end
 
   def test_copyright_footer_renders_openjs_foundation
@@ -63,11 +64,11 @@ class IncludesTest < Minitest::Test
       'copyright_footer.html',
       'site' => { 'entity' => 'OpenJS Foundation', 'project_name' => 'NodeProj' }
     )
-    assert_includes html, 'Copyright &copy; OpenJS Foundation and NodeProj contributors.'
+    assert_includes html, 'Copyright &copy; OpenJS Foundation. All rights reserved.'
   end
 
   def test_copyright_footer_defaults_to_linux_foundation
     html = render_include('copyright_footer.html', 'site' => { 'project_name' => 'DefaultProj' })
-    assert_includes html, 'Copyright &copy; DefaultProj a Series of LF Projects, LLC.'
+    assert_includes html, 'Copyright &copy; The Linux Foundation&reg;. All rights reserved.'
   end
 end
