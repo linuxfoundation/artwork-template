@@ -3,8 +3,8 @@ project_name: # project name; for an umbrella or foundation hosting all the logo
 primary_logo: # primary project logo, used as the logo shown in search results
 header_logo: # header logo, usually a whiteout version of the primary logo
 github_repo: # GitHub repository URL for this site
-theme_color_1: '#cccccc' # primary color for the site (used for the header background)
-theme_color_2: '#aaaaaa' # secondary color for the site (used for table headers and logo card footers)
+theme_color_1: '#4a5568' # primary color for the site (used for the header background)
+theme_color_2: '#2d3748' # secondary color for the site (used for table headers and logo card footers)
 contact_email: # optional, defaults to support@linuxfoundation.org
 font_stylesheet: # optional, link to font stylesheet (see _includes/fonts.html for how it is used)
 font_heading: # optional, font family for heading tags

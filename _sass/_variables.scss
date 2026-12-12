@@ -3,8 +3,8 @@ $default-font-stack: Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue"
 $font-body: var(--font-body, #{$default-font-stack}) !default;
 $font-heading: var(--font-heading, #{$default-font-stack}) !default;
 
-$primary-color: var(--primary-brand-color, #cccccc) !default;
-$secondary-color: var(--secondary-brand-color, #aaaaaa) !default;
+$primary-color: var(--primary-brand-color, #4a5568) !default;
+$secondary-color: var(--secondary-brand-color, #2d3748) !default;
 
 $color-white: #ffffff !default;
 $color-text-dark: #101010 !default;
