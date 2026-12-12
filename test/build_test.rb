@@ -8,11 +8,12 @@ require 'fileutils'
 class BuildTest < Minitest::Test
   ROOT = File.expand_path('..', __dir__)
 
-  def build_site(config_overrides = {})
+  def build_site(config_overrides = {}, custom_scss = nil)
     Dir.mktmpdir do |tmpdir|
       src = File.join(tmpdir, 'src')
       dest = File.join(tmpdir, 'dest')
       prepare_source(src)
+      File.write(File.join(src, '_sass', '_custom.scss'), custom_scss) if custom_scss
       Jekyll::Site.new(site_config(src, dest, config_overrides)).process
       yield dest
     end
@@ -24,6 +25,18 @@ class BuildTest < Minitest::Test
       assert_includes css, '--primary-brand-color: #4a5568;'
       assert_includes css, '--secondary-brand-color: #4a5568;'
       refute_includes css, '#cccccc'
+    end
+  end
+
+  def test_custom_styles_override_theme_defaults
+    build_site({}, ':root { --primary-brand-color: red; }') do |dest|
+      css = File.read(File.join(dest, 'assets', 'css', 'main.css'))
+      default_color = css.index('--primary-brand-color: #4a5568;')
+      custom_color = css.index('--primary-brand-color: red;')
+
+      refute_nil default_color
+      refute_nil custom_color
+      assert_operator default_color, :<, custom_color
     end
   end
 
