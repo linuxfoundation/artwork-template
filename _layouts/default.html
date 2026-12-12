@@ -42,7 +42,7 @@
 <div class="page-header{% if site.header_image %} has-header-image{% endif %}">
   <div class="container">
     <div class="text-center">
-      <a href="{{ "/" | relative_url }}"><img class="logo" src="{{ site.header_logo | relative_url }}" alt="{{ site.project_name }} Logo"></a>
+      <a href="{{ "/" | relative_url }}"><img class="logo" src="{{ site.header_logo | relative_url }}" alt="{{ site.project_name | default: 'Project' | escape }} Logo"></a>
     </div>
   </div>
 
