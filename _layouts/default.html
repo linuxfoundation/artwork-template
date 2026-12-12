@@ -5,13 +5,13 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- if page.description -%}
-  <meta name="description" content="{{ page.description }}">
+  <meta name="description" content="{{ page.description | escape }}">
   {%- elsif page.project -%}
-  <meta name="description" content="{{ page.project }} Artwork">
+  <meta name="description" content="{{ page.project | escape }} Artwork">
   {%- elsif site.description and site.description != '' and site.description != site.github.project_tagline -%}
-  <meta name="description" content="{{ site.description }}">
+  <meta name="description" content="{{ site.description | escape }}">
   {%- else -%}
-  <meta name="description" content="{{ site.project_name }} Artwork">
+  <meta name="description" content="{{ site.project_name | escape }} Artwork">
   {%- endif -%}
   <link rel="image_src" href="{% if page.featured_image %}{{ page.featured_image | relative_url }}{% else %}{{ site.primary_logo | relative_url }}{% endif %}">
   <link rel="icon" href="{{ "/assets/img/favicon.svg" | relative_url }}" type="image/svg+xml">
