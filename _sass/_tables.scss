@@ -1,0 +1,70 @@
+
+table {
+  text-align: center;
+  width: 65%;
+  margin: 2% auto 5%;
+  border-radius: $card-radius;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+
+  @media only screen and (max-width: $breakpoint-mobile) {
+    width: 90%;
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-bottom: 10%;
+  }
+
+  tr {
+    height: 15em;
+  }
+
+  th,
+  td,
+  tr {
+    font-weight: 400;
+    width: 10%;
+    position: relative;
+  }
+
+  th {
+    font-weight: 800;
+    font-size: larger;
+  }
+
+  thead tr,
+  tbody tr:has(th) {
+    height: 3em;
+  }
+
+  thead tr th {
+    background-color: $secondary-color;
+    color: $color-white;
+  }
+
+  tbody tr {
+    &:nth-child(odd) {
+      background-color: $color-row-odd;
+    }
+
+    &:nth-child(even) {
+      background-color: $color-row-even;
+    }
+  }
+
+  td img {
+    width: 100%;
+    padding: 1em;
+
+    &[alt$="eps"] {
+      width: 60px;
+    }
+  }
+
+  &.logos-table tbody tr td:not(.empty) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23909090'%3E%3Cpath d='M8 12L3 7h3V2h4v5h3l-5 5zm-5 2h10v1.5H3V14z'/%3E%3C/svg%3E");
+    background-size: 15px 15px;
+    background-repeat: no-repeat;
+    background-position: 6px 6px;
+  }
+}
