@@ -1,13 +1,13 @@
 ---
 ---
 @use "sass:string";
+@use "sass:meta";
 @use "primer";
 @use "variables";
 @use "base";
 @use "layout";
 @use "tables";
 @use "components";
-@use "custom";
 {%- assign raw_color_1 = site.theme_color_1 | default: "#4a5568" -%}
 {%- assign raw_color_2 = site.theme_color_2 | default: raw_color_1 -%}
 {%- capture primary_brand_color -%}{% include normalize_color.html color=raw_color_1 %}{%- endcapture -%}
@@ -33,3 +33,5 @@
   --header-bg-image: #{string.unquote("url('{{ safe_header_url }}')")};
   {%- endif %}
 }
+
+@include meta.load-css("custom");
