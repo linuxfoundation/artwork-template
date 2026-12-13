@@ -33,7 +33,7 @@ jobs:
           VERSION="${RAW_TAG#v}"
           echo "VERSION=${VERSION}" >> "$GITHUB_OUTPUT"
 
-          sed -i -E "s/^(\s*spec\.version\s*=\s*\")[^\"]+(\")/\1${VERSION}\2/" artwork-template.gemspec
+          sed -i -E "s/^(\s*spec\.version\s*=\s*['\"])[^'\"]+(['\"])/\1${VERSION}\2/" artwork-template.gemspec
 
       - name: Create Pull Request
         id: cpr
