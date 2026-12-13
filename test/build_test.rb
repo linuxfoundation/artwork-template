@@ -45,11 +45,7 @@ class BuildTest < Minitest::Test
   end
 
   def test_primer_css_and_custom_fonts_compile_into_main_css
-    css = build_site(
-      'custom_fonts' => [
-        { 'name' => 'CustomSans', 'url' => 'https://example.com/font.css', 'type' => 'sans' }
-      ]
-    )
+    css = build_site('font_body' => 'CustomSans', 'font_heading' => 'CustomSans')
     assert_includes css, 'CustomSans'
     assert_includes css, '.btn'
   end
