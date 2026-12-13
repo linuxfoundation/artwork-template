@@ -35,7 +35,7 @@ class BuildTest < Minitest::Test
   end
 
   def test_custom_styles_can_use_theme_variables
-    css = build_site({}, ".custom-box { color: \$text-color; }\n")
+    css = build_site({}, "@use \"variables\" as *;\n.custom-box { color: $primary-color; }\n")
     assert_includes css, '.custom-box'
   end
 
