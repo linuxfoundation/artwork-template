@@ -27,8 +27,11 @@ class BuildTest < Minitest::Test
   end
 
   def test_custom_styles_override_theme_defaults
-    css = build_site({}, "\$accent-color: #d93025;\n")
-    assert_includes css, '--color-accent: #d93025;'
+    css = build_site({}, ":root { --primary-brand-color: #d93025; }\n")
+    assert_includes css, '--primary-brand-color: #4a5568;'
+    assert_includes css, '--primary-brand-color: #d93025;'
+    assert_operator css.rindex('--primary-brand-color: #d93025;'), :>,
+                    css.rindex('--primary-brand-color: #4a5568;')
   end
 
   def test_custom_styles_can_use_theme_variables
