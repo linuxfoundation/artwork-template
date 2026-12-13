@@ -40,8 +40,8 @@ class BuildTest < Minitest::Test
   end
 
   def test_image_urls_with_apostrophes_escape_cleanly
-    css = build_site('header_bg_image' => "/assets/img/team's-banner.png")
-    assert_includes css, "url('/assets/img/team's-banner.png')"
+    css = build_site('header_image' => "/assets/img/team's-banner.png")
+    assert_includes css, "url('/assets/img/team%27s-banner.png')"
   end
 
   def test_primer_css_and_custom_fonts_compile_into_main_css
