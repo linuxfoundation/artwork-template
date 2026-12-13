@@ -26,14 +26,20 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Update artwork-template.gemspec
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38 # v1.347.0
+        with:
+          ruby-version: "3.2"
+
+      - name: Update artwork-template.gemspec and Gemfile.lock
         id: meta
         run: |
           RAW_TAG="${{ github.event.release.tag_name }}"
           VERSION="${RAW_TAG#v}"
           echo "VERSION=${VERSION}" >> "$GITHUB_OUTPUT"
 
-          sed -i -E "s/^(\s*spec\.version\s*=\s*\")[^\"]+(\")/\1${VERSION}\2/" artwork-template.gemspec
+          sed -i -E "s/^(\s*spec\.version\s*=\s*['\"])[^'\"]+(['\"])/\1${VERSION}\2/" artwork-template.gemspec
+          bundle lock
 
       - name: Create Pull Request
         id: cpr
@@ -48,6 +54,7 @@ jobs:
           body: |
             Automated updates for release ${{ steps.meta.outputs.VERSION }}:
             - Updated `artwork-template.gemspec` version to `${{ steps.meta.outputs.VERSION }}`
+            - Updated `Gemfile.lock` to match the new gemspec version
           labels: |
             automated-pr
             release
