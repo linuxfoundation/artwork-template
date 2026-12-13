@@ -67,7 +67,7 @@ class BuildTest < Minitest::Test
   private
 
   def prepare_site(src, custom_scss)
-    FileUtils.mkdir_p(File.join(src, '_sass'))
+    FileUtils.mkdir_p(src)
     %w[_includes _layouts _sass assets].each do |entry|
       FileUtils.cp_r(File.join(ROOT, entry), File.join(src, entry))
     end
