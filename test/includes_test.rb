@@ -62,9 +62,10 @@ class IncludesTest < Minitest::Test
   def test_copyright_footer_renders_openjs_foundation
     html = render_include(
       'copyright_footer.html',
-      'site' => { 'entity' => 'OpenJS Foundation', 'project_name' => 'NodeProj' }
+      'site' => { 'entity' => 'OpenJS', 'project_name' => 'NodeProj' }
     )
     assert_includes html, 'Copyright &copy; OpenJS Foundation. All rights reserved.'
+    assert_includes html, 'https://trademark-policy.openjsf.org/'
   end
 
   def test_copyright_footer_defaults_to_linux_foundation
