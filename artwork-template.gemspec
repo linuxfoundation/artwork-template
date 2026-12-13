@@ -16,5 +16,6 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency 'minitest', '~> 5.27'
   spec.add_development_dependency 'rake', '~> 13.2'
   spec.add_runtime_dependency 'jekyll', '>= 4.4', '< 5.0'
+  spec.add_runtime_dependency 'jekyll-readme-index', '~> 0.3'
   spec.add_runtime_dependency 'jekyll-sass-converter', '>= 3.0', '< 4.0'
 end
