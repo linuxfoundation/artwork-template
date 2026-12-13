@@ -81,11 +81,7 @@ class BuildTest < Minitest::Test
 
   def write_fixtures(src, custom_scss)
     { 'index.md' => 'index', 'logos.md' => 'logos', 'tlf-member.md' => 'tlf-member' }.each do |file, layout|
-      File.write(File.join(src, file), "---
-  layout: #{layout}
-  title: #{layout.capitalize}
-  ---
-  ")
+      File.write(File.join(src, file), "---\nlayout: #{layout}\ntitle: #{layout.capitalize}\n---\n")
     end
     File.write(File.join(src, '_sass/_custom.scss'), custom_scss) if custom_scss
   end
