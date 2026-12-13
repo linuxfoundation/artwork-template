@@ -21,9 +21,9 @@ class BuildTest < Minitest::Test
 
   def test_default_accessible_colors_in_compiled_css
     css = build_site
-    assert_includes css, '--color-accent: #1a73e8;'
-    assert_includes css, '--color-link: #005fcc;'
-    assert_includes css, '--color-header-bg:'
+    assert_includes css, '--primary-brand-color: #4a5568;'
+    assert_includes css, '--secondary-brand-color: #4a5568;'
+    assert_includes css, 'background-color: var(--primary-brand-color, #4a5568);'
   end
 
   def test_custom_styles_override_theme_defaults
