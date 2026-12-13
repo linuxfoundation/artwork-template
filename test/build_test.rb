@@ -21,22 +21,22 @@ class BuildTest < Minitest::Test
 
   def test_default_accessible_colors_in_compiled_css
     css = build_site
-    assert_includes css, '--primary-brand-color: #4a5568;'
-    assert_includes css, '--secondary-brand-color: #4a5568;'
-    assert_includes css, 'background-color: var(--primary-brand-color, #4a5568);'
+    assert_includes css, '--primary-brand-color: #4a5568'
+    assert_includes css, '--secondary-brand-color: #2d3748'
+    assert_includes css, 'background-color:var(--primary-brand-color, #4a5568)'
   end
 
   def test_custom_styles_override_theme_defaults
     css = build_site({}, ":root { --primary-brand-color: #d93025; }\n")
-    assert_includes css, '--primary-brand-color: #4a5568;'
-    assert_includes css, '--primary-brand-color: #d93025;'
-    assert_operator css.rindex('--primary-brand-color: #d93025;'), :>,
-                    css.rindex('--primary-brand-color: #4a5568;')
+    assert_includes css, '--primary-brand-color: #4a5568'
+    assert_includes css, '--primary-brand-color: #d93025'
+    assert_operator css.rindex('--primary-brand-color: #d93025'), :>,
+                    css.rindex('--primary-brand-color: #4a5568')
   end
 
   def test_custom_styles_can_use_theme_variables
-    css = build_site({}, "@use \"variables\" as *;\n.custom-box { color: $primary-color; }\n")
-    assert_includes css, '.custom-box'
+    css = build_site({}, %(@use "variables" as *;\n.custom-box { color: $primary-color; }\n))
+    assert_includes css, '.custom-box{color:var(--primary-brand-color, #4a5568)}'
   end
 
   def test_image_urls_with_apostrophes_escape_cleanly
@@ -51,26 +51,27 @@ class BuildTest < Minitest::Test
   end
 
   def test_logos_layout_renders_logo_tables
-    build_site do |dest|
-      logos_html = File.read(File.join(dest, 'logos.html'))
-      assert_includes logos_html, 'Logos'
-    end
+    build_site { |dest| assert_includes File.read(File.join(dest, 'logos.html')), 'Logos' }
   end
 
   def test_html_layouts_escape_double_quotes_in_project_name
-    build_site do |dest|
-      index_html = File.read(File.join(dest, 'index.html'))
-      assert_includes index_html, 'Test &quot;Quoted&quot; Project'
-    end
+    build_site { |dest| assert_includes File.read(File.join(dest, 'index.html')), 'Test &quot;Quoted&quot; Project' }
   end
 
   private
 
   def prepare_site(src, custom_scss)
     FileUtils.mkdir_p(src)
-    %w[_includes _layouts _sass assets].each do |entry|
-      FileUtils.cp_r(File.join(ROOT, entry), File.join(src, entry))
+    %w[_includes _layouts _sass assets _config.yml].each do |entry|
+      target = File.join(ROOT, entry)
+      FileUtils.cp_r(target, File.join(src, entry)) if File.exist?(target)
     end
+    nm = File.join(ROOT, 'node_modules')
+    FileUtils.ln_s(nm, File.join(src, 'node_modules')) if File.exist?(nm)
+    write_fixtures(src, custom_scss)
+  end
+
+  def write_fixtures(src, custom_scss)
     File.write(File.join(src, 'index.md'), "---\nlayout: index\ntitle: Home\n---\n")
     File.write(File.join(src, 'logos.md'), "---\nlayout: logos\ntitle: Logos\n---\n")
     File.write(File.join(src, '_sass/_custom.scss'), custom_scss) if custom_scss
@@ -78,8 +79,8 @@ class BuildTest < Minitest::Test
 
   def site_config(src, dest, config_overrides)
     Jekyll.configuration(
-      'source' => src, 'destination' => dest, 'quiet' => true,
-      'repository' => 'linuxfoundation/artwork-template',
+      'source' => src, 'destination' => dest, 'config' => File.join(src, '_config.yml'),
+      'quiet' => true, 'repository' => 'linuxfoundation/artwork-template',
       'project_name' => 'Test "Quoted" Project', 'header_logo' => '/assets/img/logo.svg'
     ).merge(config_overrides)
   end
