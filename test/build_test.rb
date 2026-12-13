@@ -47,7 +47,7 @@ class BuildTest < Minitest::Test
   def test_primer_css_and_custom_fonts_compile_into_main_css
     css = build_site('font_body' => 'CustomSans', 'font_heading' => 'CustomSans')
     assert_includes css, 'CustomSans'
-    assert_includes css, '.btn'
+    assert_includes css, '.octicon'
   end
 
   def test_logos_layout_renders_logo_tables
