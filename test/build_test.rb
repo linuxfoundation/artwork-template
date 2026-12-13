@@ -63,7 +63,19 @@ class BuildTest < Minitest::Test
   end
 
   def test_html_layouts_escape_double_quotes_in_project_name
-    build_site { |dest| assert_includes File.read(File.join(dest, 'index.html')), 'Test &quot;Quoted&quot; Project' }
+    build_site do |dest|
+      index_html = File.read(File.join(dest, 'index.html'))
+      assert_includes index_html, '<meta name="description" content="Test &quot;Quoted&quot; Project Artwork">'
+      assert_includes index_html, 'alt="Test &quot;Quoted&quot; Project Logo"'
+    end
+  end
+
+  def test_openjs_footer_branch_renders_when_configured
+    build_site('entity' => 'OpenJS') do |dest|
+      index_html = File.read(File.join(dest, 'index.html'))
+      assert_includes index_html, 'Copyright &copy; OpenJS Foundation. All rights reserved.'
+      refute_includes index_html, 'The Linux Foundation&reg;'
+    end
   end
 
   private
