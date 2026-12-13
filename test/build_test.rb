@@ -73,7 +73,7 @@ class BuildTest < Minitest::Test
     end
     File.write(File.join(src, 'index.md'), "---\nlayout: index\ntitle: Home\n---\n")
     File.write(File.join(src, 'logos.md'), "---\nlayout: logos\ntitle: Logos\n---\n")
-    File.write(File.join(src, '_sass/custom_styles.scss'), custom_scss) if custom_scss
+    File.write(File.join(src, '_sass/_custom.scss'), custom_scss) if custom_scss
   end
 
   def site_config(src, dest, config_overrides)
