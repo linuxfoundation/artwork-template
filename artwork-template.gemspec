@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name                  = 'artwork-template'
-  spec.version               = "20261210"
+  spec.version               = "20261212"
   spec.authors               = ['John Mertic', 'Linux Foundation']
   spec.summary               = 'Jekyll theme for artwork'
   spec.homepage              = 'https://github.com/linuxfoundation/artwork-template'
