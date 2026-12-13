@@ -54,6 +54,14 @@ class BuildTest < Minitest::Test
     build_site { |dest| assert_includes File.read(File.join(dest, 'logos.html')), 'Logos' }
   end
 
+  def test_tlf_member_layout_respects_baseurl
+    build_site('baseurl' => '/artwork-template') do |dest|
+      html = File.read(File.join(dest, 'tlf-member.html'))
+      assert_includes html, '/artwork-template/assets/tlf-member/'
+      refute_match %r{(?:href|src)=["']/assets/tlf-member/}, html
+    end
+  end
+
   def test_html_layouts_escape_double_quotes_in_project_name
     build_site { |dest| assert_includes File.read(File.join(dest, 'index.html')), 'Test &quot;Quoted&quot; Project' }
   end
@@ -72,8 +80,13 @@ class BuildTest < Minitest::Test
   end
 
   def write_fixtures(src, custom_scss)
-    File.write(File.join(src, 'index.md'), "---\nlayout: index\ntitle: Home\n---\n")
-    File.write(File.join(src, 'logos.md'), "---\nlayout: logos\ntitle: Logos\n---\n")
+    { 'index.md' => 'index', 'logos.md' => 'logos', 'tlf-member.md' => 'tlf-member' }.each do |file, layout|
+      File.write(File.join(src, file), "---
+  layout: #{layout}
+  title: #{layout.capitalize}
+  ---
+  ")
+    end
     File.write(File.join(src, '_sass/_custom.scss'), custom_scss) if custom_scss
   end
 
