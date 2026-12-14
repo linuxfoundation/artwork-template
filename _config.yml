@@ -42,6 +42,8 @@ defaults:
 readme_index:
   with_frontmatter: true
 theme: artwork-template
+plugins:
+  - jekyll-readme-index
 sass:
   style: compressed
 exclude:
