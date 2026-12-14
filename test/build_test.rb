@@ -41,7 +41,10 @@ module SiteBuilder
     FIXTURE_PAGES.each do |file, layout|
       write_file(File.join(src, file), "---\nlayout: #{layout}\ntitle: #{layout.capitalize}\n---\n")
     end
+    write_file(File.join(src, 'projects/readme-demo/README.md'), "---\nlayout: logos\ntitle: Readme Demo\n---\n")
     write_file(File.join(src, 'projects/demo/primary/color/demo-primary-color.svg'),
+               '<svg xmlns="http://www.w3.org/2000/svg"></svg>')
+    write_file(File.join(src, 'projects/readme-demo/primary/color/readme-demo-primary-color.svg'),
                '<svg xmlns="http://www.w3.org/2000/svg"></svg>')
     write_file(File.join(src, '_sass/_custom.scss'), custom_scss) if custom_scss
   end
@@ -129,6 +132,15 @@ class BuildTest < Minitest::Test
       index_html = File.read(File.join(dest, 'index.html'))
       assert_includes index_html, 'Copyright &copy; OpenJS Foundation. All rights reserved.'
       refute_includes index_html, 'The Linux Foundation&reg;'
+    end
+  end
+
+  def test_readme_in_subdirectory_compiles_as_directory_index
+    build_site do |dest|
+      index_path = File.join(dest, 'projects/readme-demo/index.html')
+      assert File.exist?(index_path), 'Expected README.md to compile to index.html'
+      refute File.exist?(File.join(dest, 'projects/readme-demo/README.html'))
+      assert_includes File.read(index_path), 'href="primary/color/readme-demo-primary-color.svg"'
     end
   end
 end
